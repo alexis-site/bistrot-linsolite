@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bistrot l'Insolite - Restaurant à Pau</title>
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #8C2D19; /* Warm Bistro Terracotta */
+            --primary-dark: #671E0F;
+            --secondary: #D9A05B; /* Ochre Accent */
+            --bg-cream: #FAF6F0;
+            --bg-paper: #FFFFFF;
+            --text-dark: #2C2523;
+            --text-muted: #6B625D;
+            --font-title: 'Cormorant Garamond', Georgia, serif;
+            --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+            --radius: 12px;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body { font-family: var(--font-body); background-color: var(--bg-cream); color: var(--text-dark); line-height: 1.6; }
+        h1, h2, h3, h4 { font-family: var(--font-title); font-weight: 700; line-height: 1.2; }
+        a { text-decoration: none; color: inherit; }
+
+        /* Navigation */
+        .navbar { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; padding: 1.25rem 2rem; transition: var(--transition); background: linear-gradient(to bottom, rgba(0,0,0,0.8), rgba(0,0,0,0)); }
+        .navbar.scrolled { background: rgba(250, 246, 240, 0.95); backdrop-filter: blur(10px); padding: 0.8rem 2rem; box-shadow: var(--shadow-md); }
+        .navbar.scrolled .nav-logo { color: var(--primary); }
+        .navbar.scrolled .nav-link { color: var(--text-dark); }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .nav-logo { font-family: var(--font-title); font-size: 1.8rem; font-weight: 700; color: #FFFFFF; display: flex; align-items: center; gap: 0.5rem; }
+        .nav-menu { display: flex; gap: 2rem; align-items: center; list-style: none; }
+        .nav-link { color: #FFFFFF; font-weight: 500; font-size: 0.95rem; }
+        .btn-nav { background-color: var(--primary); color: #FFF !important; padding: 0.6rem 1.4rem; border-radius: 30px; font-weight: 600; }
+        .menu-toggler { display: none; background: none; border: none; color: #FFF; font-size: 1.5rem; cursor: pointer; }
+        .navbar.scrolled .menu-toggler { color: var(--text-dark); }
+
+        /* Hero Header */
+        .hero { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat fixed; color: #FFF; padding: 0 1rem; }
+        .badge-rating { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(8px); padding: 0.4rem 1.2rem; border-radius: 50px; font-size: 0.9rem; margin-bottom: 1.5rem; }
+        .hero-title { font-size: 4rem; margin-bottom: 1rem; }
+        .hero-subtitle { font-size: 1.3rem; margin-bottom: 2rem; max-width: 650px; margin-left: auto; margin-right: auto; color: #E2E8F0; }
+        .btn { padding: 0.85rem 2rem; border-radius: 30px; font-weight: 600; display: inline-flex; align-items: center; gap: 0.6rem; cursor: pointer; border: none; transition: var(--transition); }
+        .btn-primary { background-color: var(--primary); color: #FFF; }
+        .btn-secondary { background: transparent; color: #FFF; border: 2px solid #FFF; }
+
+        /* Sections & Layout */
+        section { padding: 6rem 1.5rem; max-width: 1200px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 3.5rem; }
+        .section-subtitle { color: var(--primary); font-weight: 600; text-transform: uppercase; letter-spacing: 2px; font-size: 0.85rem; }
+        .section-title { font-size: 2.8rem; color: var(--text-dark); margin-top: 0.5rem; }
+
+        /* Features Bar */
+        .features-bar { background: var(--bg-paper); box-shadow: var(--shadow-md); border-radius: var(--radius); max-width: 1000px; margin: -50px auto 0; position: relative; z-index: 10; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); padding: 1.5rem; gap: 1.5rem; }
+        .feature-item { display: flex; align-items: center; gap: 1rem; }
+        .feature-icon { width: 50px; height: 50px; border-radius: 50%; background-color: rgba(140, 45, 25, 0.1); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+
+        /* About Section */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .about-img-main { border-radius: var(--radius); width: 85%; height: 400px; object-fit: cover; box-shadow: var(--shadow-md); }
+        .about-img-secondary { position: absolute; bottom: -30px; right: 0; width: 55%; height: 250px; object-fit: cover; border-radius: var(--radius); border: 6px solid var(--bg-cream); }
+
+        /* Menu Section */
+        .menu-categories { display: flex; justify-content: center; gap: 1rem; margin-bottom: 3rem; flex-wrap: wrap; }
+        .btn-tab { padding: 0.6rem 1.5rem; border: 1px solid #E2E8F0; background: transparent; border-radius: 30px; cursor: pointer; font-weight: 600; color: var(--text-muted); }
+        .btn-tab.active, .btn-tab:hover { background-color: var(--primary); color: #FFF; border-color: var(--primary); }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+        .menu-card { background: var(--bg-cream); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-sm); }
+        .menu-card-img { height: 200px; width: 100%; object-fit: cover; }
+        .menu-card-body { padding: 1.5rem; display: flex; flex-direction: column; flex-grow: 1; }
+        .menu-card-header { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
+        .menu-item-price { font-weight: 700; color: var(--primary); font-family: var(--font-title); font-size: 1.1rem; }
+
+        /* Avis Section */
+        .reviews-container { display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; }
+        .reviews-summary { background: var(--bg-paper); padding: 2.5rem; border-radius: var(--radius); text-align: center; }
+        .rating-huge { font-size: 4rem; font-family: var(--font-title); line-height: 1; }
+        .review-card { background: var(--bg-paper); padding: 1.8rem; border-radius: var(--radius); border-left: 4px solid var(--secondary); margin-bottom: 1.5rem; }
+        .owner-response { background: var(--bg-cream); padding: 1rem; border-radius: 8px; font-size: 0.85rem; margin-top: 0.8rem; border-left: 2px solid var(--primary); }
+
+        /* Contact & Map */
+        .contact-container { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; background: var(--bg-paper); border-radius: 20px; padding: 3rem; }
+        .info-list { list-style: none; display: flex; flex-direction: column; gap: 1.5rem; margin-top: 1.5rem; }
+        .info-item { display: flex; gap: 1rem; }
+        .map-box { width: 100%; height: 100%; min-height: 350px; border-radius: var(--radius); border: none; }
+
+        /* Modal */
+        .modal { display: none; position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,0.6); backdrop-filter: blur(5px); align-items: center; justify-content: center; padding: 1rem; }
+        .modal.active { display: flex; }
+        .modal-content { background: var(--bg-paper); width: 100%; max-width: 500px; border-radius: 20px; padding: 2.5rem; position: relative; }
+        .close-modal { position: absolute; top: 1.2rem; right: 1.2rem; background: none; border: none; font-size: 1.5rem; cursor: pointer; }
+        .form-group { margin-bottom: 1.2rem; }
+        .form-control { width: 100%; padding: 0.8rem 1rem; border: 1px solid #E2E8F0; border-radius: 8px; }
+
+        /* Footer */
+        footer { background: var(--text-dark); color: #A0AEC0; padding: 4rem 1.5rem 2rem; margin-top: 4rem; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2.5rem; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu-toggler { display: block; }
+            .nav-menu { position: fixed; top: 0; right: -100%; width: 80%; max-width: 300px; height: 100vh; background: var(--bg-paper); flex-direction: column; justify-content: center; transition: var(--transition); }
+            .nav-menu.active { right: 0; }
+            .nav-link { color: var(--text-dark) !important; }
+            .about-grid, .reviews-container, .contact-container { grid-template-columns: 1fr; }
+            .hero-title { font-size: 2.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo"><i class="fa-solid fa-utensils"></i> Bistrot l'Insolite</a>
+            <button class="menu-toggler" id="menuToggler" aria-label="Toggle navigation"><i class="fa-solid fa-bars"></i></button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#accueil" class="nav-link">Accueil</a></li>
+                <li><a href="#apropos" class="nav-link">À propos</a></li>
+                <li><a href="#menu" class="nav-link">Notre Menu</a></li>
+                <li><a href="#avis" class="nav-link">Avis</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="#reservation" class="nav-link btn-nav" onclick="openModal()">Réserver</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="accueil">
+        <div class="hero-content">
+            <div class="badge-rating">
+                <div class="stars" style="color: #FFD700;">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <span>5.0 / 5 (36 avis Google)</span>
+            </div>
+            <h1 class="hero-title">Bistrot l'Insolite</h1>
+            <p class="hero-subtitle">Une aventure humaine et gourmande au cœur de Pau. Une cuisine bistronomique sincère et généreuse.</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn btn-primary"><i class="fa-solid fa-book-open"></i> Découvrir le Menu</a>
+                <button class="btn btn-secondary" onclick="openModal()"><i class="fa-solid fa-calendar-check"></i> Réserver une Table</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info bar -->
+    <div class="features-bar">
+        <div class="feature-item">
+            <div class="feature-icon"><i class="fa-solid fa-chair"></i></div>
+            <div><h4>Repas sur place</h4><p>Ambiance chaleureuse</p></div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon"><i class="fa-solid fa-euro-sign"></i></div>
+            <div><h4>20 € – 30 €</h4><p>Qualité & Prix doux</p></div>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon"><i class="fa-solid fa-square-parking"></i></div>
+            <div><h4>Parking Relais</h4><p>Catherine de Bourbon</p></div>
+        </div>
+    </div>
+
+    <!-- À propos -->
+    <section id="apropos">
+        <div class="about-grid">
+            <div style="position:relative;">
+                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=800&auto=format&fit=crop" alt="Bistrot" class="about-img-main">
+                <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?q=80&w=600&auto=format&fit=crop" alt="Plat" class="about-img-secondary">
+            </div>
+            <div>
+                <span class="section-subtitle">Notre Histoire</span>
+                <h2 class="section-title" style="text-align: left;">Bien plus qu'un bistrot, une aventure humaine</h2>
+                <p style="margin: 1.2rem 0; color: var(--text-muted);">Bienvenue au <strong>Bistrot l'Insolite</strong> à Pau ! Notre établissement réunit la passion du goût et le plaisir d'un accueil authentique.</p>
+                <p style="color: var(--text-muted);">En cuisine, nous sélectionnons des ingrédients frais pour dresser des assiettes qui éveillent vos papilles et mettent l'eau à la bouche.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu -->
+    <div style="background-color: #F3ECE1;">
+        <section id="menu">
+            <div class="section-header">
+                <span class="section-subtitle">Saveurs & Gourmandises</span>
+                <h2 class="section-title">Notre Menu du Moment</h2>
+            </div>
+
+            <div class="menu-categories">
+                <button class="btn-tab active" onclick="filterMenu('all')">Tous les plats</button>
+                <button class="btn-tab" onclick="filterMenu('entrees')">Entrées</button>
+                <button class="btn-tab" onclick="filterMenu('plats')">Plats</button>
+                <button class="btn-tab" onclick="filterMenu('desserts')">Desserts</button>
+            </div>
+
+            <div class="menu-grid">
+                <div class="menu-card" data-category="entrees">
+                    <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?q=80&w=600&auto=format&fit=crop" class="menu-card-img" alt="Velouté">
+                    <div class="menu-card-body">
+                        <div class="menu-card-header"><h3>Velouté Insolite de Saison</h3><span class="menu-item-price">8,50 €</span></div>
+                        <p style="color:var(--text-muted); font-size:0.9rem;">Légumes frais du marché palois, émulsion à l'huile de noisette.</p>
+                    </div>
+                </div>
+                <div class="menu-card" data-category="plats">
+                    <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?q=80&w=600&auto=format&fit=crop" class="menu-card-img" alt="Merlu">
+                    <div class="menu-card-body">
+                        <div class="menu-card-header"><h3>Merlu de Ligne Rôti</h3><span class="menu-item-price">18,50 €</span></div>
+                        <p style="color:var(--text-muted); font-size:0.9rem;">Dos de merlu snacké, mousseline de céleri rave & petits légumes glacés.</p>
+                    </div>
+                </div>
+                <div class="menu-card" data-category="desserts">
+                    <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?q=80&w=600&auto=format&fit=crop" class="menu-card-img" alt="Dessert">
+                    <div class="menu-card-body">
+                        <div class="menu-card-header"><h3>Café très Gourmand</h3><span class="menu-item-price">8,00 €</span></div>
+                        <p style="color:var(--text-muted); font-size:0.9rem;">Espresso accompagné de 4 mignonneries sucrées faites maison.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Avis Google -->
+    <section id="avis">
+        <div class="section-header">
+            <span class="section-subtitle">Témoignages</span>
+            <h2 class="section-title">Ce que disent nos clients</h2>
+        </div>
+
+        <div class="reviews-container">
+            <div class="reviews-summary">
+                <div class="rating-huge">5,0</div>
+                <div style="color: #FFB800; font-size: 1.2rem; margin-bottom: 0.5rem;">★★★★★</div>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Basé sur 36 avis Google vérifiés</p>
+            </div>
+            <div>
+                <div class="review-card">
+                    <strong>AMANDINE</strong> (Local Guide) — ★★★★★
+                    <p style="font-style: italic; margin-top: 0.5rem;">« Bien plus qu’un bistrot, une belle aventure humaine. À Pau, ce bistrot insolite vous accueille dans une ambiance chaleureuse... »</p>
+                    <div class="owner-response"><strong>Réponse du propriétaire :</strong> Un immense merci Amandine ! Vos mots nous touchent profondément. 💛</div>
+                </div>
+                <div class="review-card">
+                    <strong>Magali RIPAMONTI</strong> (Local Guide) — ★★★★★
+                    <p style="font-style: italic; margin-top: 0.5rem;">« Très belle surprise, découvert sur Facebook. Le merlu excellent ainsi que les desserts. Service parfait et serveuses adorables. »</p>
+                    <div class="owner-response"><strong>Réponse du propriétaire :</strong> Merci Magali pour votre retour. Au plaisir de vous retrouver à notre table !</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Horaires & Contact -->
+    <section id="contact">
+        <div class="contact-container">
+            <div>
+                <h3 style="font-size:1.8rem; margin-bottom:1rem;">Bistrot l'Insolite</h3>
+                <ul class="info-list">
+                    <li class="info-item">
+                        <i class="fa-solid fa-location-dot" style="color:var(--primary); font-size:1.2rem;"></i>
+                        <div>
+                            <strong>Adresse :</strong><br>
+                            Route de l'EHPAD les Lierres<br>
+                            <em>(Parking Relais Catherine de Bourbon, 71 Av. Philippon, 64000 Pau)</em>
+                        </div>
+                    </li>
+                    <li class="info-item">
+                        <i class="fa-solid fa-phone" style="color:var(--primary); font-size:1.2rem;"></i>
+                        <div><strong>Téléphone :</strong> 05 54 89 29 77</div>
+                    </li>
+                    <li class="info-item">
+                        <i class="fa-solid fa-clock" style="color:var(--primary); font-size:1.2rem;"></i>
+                        <div><strong>Horaires :</strong> Ouvre du Lundi au Vendredi à 08:30</div>
+                    </li>
+                </ul>
+            </div>
+            <div>
+                <iframe class="map-box" src="https://www.openstreetmap.org/export/embed.html?bbox=-0.3660%2C43.3150%2C-0.3500%2C43.3250&amp;layer=mapnik&amp;marker=43.3200%2C-0.3580"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Réreservation -->
+    <div class="modal" id="reservationModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <h3 style="text-align:center; margin-bottom:1.5rem;">Réservation de table</h3>
+            <form onsubmit="handleReservation(event)">
+                <div class="form-group"><label>Nom :</label><input type="text" class="form-control" required></div>
+                <div class="form-group"><label>Téléphone :</label><input type="tel" class="form-control" required></div>
+                <div class="form-group"><label>Date & Heure :</label><input type="datetime-local" class="form-control" required></div>
+                <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Confirmer</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts JS -->
+    <script>
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+        });
+        document.getElementById('menuToggler').addEventListener('click', () => {
+            document.getElementById('navMenu').classList.toggle('active');
+        });
+        function filterMenu(cat) {
+            document.querySelectorAll('.menu-card').forEach(card => {
+                card.style.display = (cat === 'all' || card.dataset.category === cat) ? 'flex' : 'none';
+            });
+        }
+        function openModal() { document.getElementById('reservationModal').classList.add('active'); }
+        function closeModal() { document.getElementById('reservationModal').classList.remove('active'); }
+        function handleReservation(e) { e.preventDefault(); alert('Réservation envoyée avec succès !'); closeModal(); }
+    </script>
+</body>
+</html>
